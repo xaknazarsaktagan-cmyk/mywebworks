@@ -55,13 +55,14 @@ p,h1,h2,h3,dl,dd,ol { margin: 0; }
 .hero-copy { z-index: 1; }
 .eyebrow { color: var(--accent); font-size: .83rem; font-weight: 650; letter-spacing: .04em; margin-bottom: 15px; }
 h1,h2 { color: var(--text); letter-spacing: -.05em; font-weight: 740; line-height: .96; }
-h1 { font-size: clamp(3rem, 7vw, 7.5rem); }
+h1 { font-size: clamp(2.15rem, 4.25vw, 4.65rem); line-height: 1.04; }
 h2 { font-size: clamp(2.5rem, 5.5vw, 5.8rem); }
 .line { display: block; overflow: hidden; padding-bottom: .13em; margin-bottom: -.13em; }
 .line span { display: block; }
 .button { display: inline-block; padding: 10px 17px; background: var(--accent); color: #180c08; font-weight: 680; }
 .button:hover { background: var(--text); }
-.hero-copy .button { margin-top: 27px; }
+.hero-intro { max-width: 43ch; margin-top: 22px; color: var(--muted); }
+.hero-copy .button { margin-top: 24px; }
 .hero-work { position: relative; min-width: 0; aspect-ratio: 1.27; display: grid; align-items: center; perspective: 1000px; }
 .hero-screen,.hero-phone { background: #20201f; border: 1px solid #72716c; box-shadow: 0 25px 55px #0009; overflow: hidden; }
 .hero-screen { width: 87%; padding: 7px; border-radius: 13px; transform: rotate(-6deg); }
@@ -106,7 +107,8 @@ body.has-motion .enter { animation: enter .95s cubic-bezier(.22,.64,.25,1) both;
 body.has-motion .eyebrow { animation-delay: .12s; }
 body.has-motion .line:first-child .enter { animation-delay: .33s; }
 body.has-motion .line:nth-child(2) .enter { animation-delay: .58s; }
-body.has-motion .hero-copy .button { animation-delay: .78s; }
+body.has-motion .hero-intro { animation-delay: .75s; }
+body.has-motion .hero-copy .button { animation-delay: .95s; }
 @keyframes enter { from { opacity: 0; transform: translateY(55%); } to { opacity: 1; transform: translateY(0); } }
 .reveal.waiting:not(:focus-within) { opacity: 0; transform: translateY(36px); }
 .reveal { transition: opacity .7s ease, transform .8s cubic-bezier(.22,.64,.25,1); }
@@ -118,7 +120,7 @@ body.has-motion .hero-copy .button { animation-delay: .78s; }
   :root { --header: 82px; }
   .hero-inner { grid-template-columns: 1fr; gap: 18px; min-height: auto; padding-block: 42px 24px; }
   .hero-work { width: min(100%, 525px); justify-self: center; }
-  h1 { font-size: clamp(3rem, 13vw, 6rem); }
+  h1 { font-size: clamp(2rem, 6.3vw, 3.4rem); }
   .section { padding-block: 34px 47px; }
   .projects,.split,.contact { grid-template-columns: 1fr; }
   .project-info { flex-wrap: wrap; }
