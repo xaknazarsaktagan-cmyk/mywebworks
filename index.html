@@ -3,71 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f0eee7">
-<meta name="description" content="Хақназар Сақтағанның веб-портфолиосы. Жобалар, веб-сайт әзірлеу қызметтері және байланыс.">
+<meta name="theme-color" content="#111312">
+<meta name="description" content="Хақназар Сақтағанның веб-портфолиосы. Жобалар, қызметтер және байланыс.">
 <title>Хақназар Сақтаған — веб-әзірлеуші</title>
 <link rel="stylesheet" href="./style.css">
 <script src="./motion.js" defer></script>
+<script src="./interface.js" defer></script>
 </head>
 <body id="top">
-<header class="shell top">
-  <a class="logo" href="#top">Хақназар<span>.</span></a>
-  <nav aria-label="Басты мәзір"><a href="#work">Жобалар</a><a href="#services">Қызметтер</a><a href="#about">Мен туралы</a></nav>
-  <a class="top-contact" href="#contact">Байланыс ↗</a>
+<header class="top">
+  <div class="shell top-inner">
+    <a class="logo" href="#top" aria-label="Хақназар Сақтаған" data-ru-label="Хакназар Сактаган">ХС<span>.</span></a>
+    <nav aria-label="Басты мәзір" data-ru-label="Главное меню">
+      <a href="#work" data-ru="Работы">Жобалар</a>
+      <a href="#services" data-ru="Услуги">Қызметтер</a>
+      <a href="#process" data-ru="Процесс">Жұмыс барысы</a>
+    </nav>
+    <div class="top-actions">
+      <div class="languages" role="group" aria-label="Сайт тілі" data-ru-label="Язык сайта">
+        <button type="button" data-language="kk" lang="kk" aria-label="Қазақша" aria-pressed="true">ҚАЗ</button>
+        <button type="button" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="false">РУС</button>
+      </div>
+      <a class="top-contact" href="#contact" data-ru="Связаться ↗">Байланыс ↗</a>
+    </div>
+  </div>
+  <div class="reading-progress" aria-hidden="true"></div>
 </header>
-<main class="shell">
+<main>
   <section class="hero" aria-labelledby="intro">
-    <div class="intro">
-      <p class="eyebrow">Веб-әзірлеуші · Портфолио</p>
-      <h1 id="intro">Хақназар<br>Сақтаған<span>.</span></h1>
-      <p class="summary">Бизнеске, білім беру жобаларына және жеке мамандарға сайт жасаймын.</p>
-      <a class="button" href="#work">Жобаларды көру <span aria-hidden="true">↓</span></a>
-    </div>
-    <div class="visual">
-      <canvas id="sculpture" aria-hidden="true"></canvas>
-      <button class="motion-control" type="button" hidden>Анимацияны тоқтату</button>
+    <div class="visual" aria-hidden="true"><canvas id="sculpture"></canvas></div>
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow enter" data-ru="Хакназар Сактаган / Веб-разработчик">Хақназар Сақтаған / Веб-әзірлеуші</p>
+        <h1 id="intro">
+          <span class="line"><span class="enter" data-ru="Создаю">Сайт</span></span>
+          <span class="line"><span class="enter" data-ru="сайты.">жасаймын.</span></span>
+        </h1>
+        <p class="summary enter" data-ru="Для малого бизнеса, образовательных проектов и частных специалистов.">Шағын бизнеске, білім беру жобаларына және жеке мамандарға арналған веб-сайттар.</p>
+      </div>
+      <div class="hero-bottom">
+        <a class="button enter" href="#work" data-ru="Смотреть работы ↓">Жобаларды көру ↓</a>
+        <button class="motion-control" type="button" hidden>Анимацияны тоқтату</button>
+      </div>
     </div>
   </section>
-  <section class="section" id="work" aria-labelledby="work-title">
-    <div class="heading"><h2 id="work-title">Жобалар</h2><p>Мен жасаған сайттар</p></div>
+  <section class="shell section work" id="work" aria-labelledby="work-title">
+    <div class="heading"><h2 id="work-title" data-ru="Избранные работы">Таңдаулы жобалар</h2></div>
     <div class="projects">
-      <article class="project">
+      <article class="project reveal">
         <a class="project-link" href="https://bilimhub-frontend.vercel.app/">
-          <div class="project-media bilim"><img src="./assets/bilim.webp" width="850" height="544" alt="" loading="lazy"></div>
-          <div class="project-info"><div><h3>BilimHub</h3><p>Білім беру платформасы</p></div><span class="arrow" aria-hidden="true">↗</span></div>
+          <div class="project-media bilim">
+            <div class="device laptop"><img src="./assets/bilim.webp" width="850" height="544" alt="" loading="lazy"></div>
+            <span class="visit" data-ru="Открыть сайт ↗">Сайтты ашу ↗</span>
+          </div>
+          <div class="project-info"><h3>BilimHub</h3><p data-ru="Образовательная платформа">Білім беру платформасы</p></div>
         </a>
       </article>
-      <article class="project">
+      <article class="project reveal">
         <a class="project-link" href="https://college-frontend-kohl.vercel.app/">
-          <div class="project-media college"><img src="./assets/college.webp" width="850" height="544" alt="" loading="lazy"></div>
-          <div class="project-info"><div><h3>Narxoz колледжі</h3><p>Бағдарламалар мен қабылдау туралы сайт</p></div><span class="arrow" aria-hidden="true">↗</span></div>
+          <div class="project-media college">
+            <div class="device laptop"><img src="./assets/college.webp" width="850" height="544" alt="" loading="lazy"></div>
+            <span class="visit" data-ru="Открыть сайт ↗">Сайтты ашу ↗</span>
+          </div>
+          <div class="project-info"><h3 data-ru="Колледж Narxoz">Narxoz колледжі</h3><p data-ru="Программы обучения и поступление">Оқу бағдарламалары және қабылдау</p></div>
         </a>
       </article>
-      <article class="project">
+      <article class="project reveal">
         <a class="project-link" href="https://ciscocommandcentermobile.vercel.app/">
-          <div class="project-media cisco"><img src="./assets/cisco.webp" width="342" height="570" alt="" loading="lazy"></div>
-          <div class="project-info"><div><h3>Cisco Command Center</h3><p>Cisco IOS пен желі баптауды үйрену</p></div><span class="arrow" aria-hidden="true">↗</span></div>
+          <div class="project-media cisco">
+            <div class="device phone"><img src="./assets/cisco.webp" width="342" height="570" alt="" loading="lazy"></div>
+            <span class="visit" data-ru="Открыть сайт ↗">Сайтты ашу ↗</span>
+          </div>
+          <div class="project-info"><h3>Cisco Command Center</h3><p data-ru="Тренажёр Cisco IOS и настройки сетей">Cisco IOS пен желі баптауға арналған тренажер</p></div>
         </a>
       </article>
     </div>
   </section>
-  <section class="section services" id="services" aria-labelledby="service-title">
-    <div class="heading"><h2 id="service-title">Қызметтер</h2></div>
+  <section class="shell section split" id="services" aria-labelledby="service-title">
+    <h2 id="service-title" data-ru="Услуги">Қызметтер</h2>
     <dl>
-      <div><dt>Лендинг</dt><dd>Өніміңізді немесе қызметіңізді бір бетте таныстырып, клиентке өтінім қалдыруға жол ашамыз.</dd></div>
-      <div><dt>Бизнес-сайт</dt><dd>Компанияңыз, қызметтеріңіз және байланыс деректеріңіз үшін бірнеше бөлімнен тұратын сайт.</dd></div>
-      <div><dt>Портфолио</dt><dd>Жобаларыңызды, дағдыларыңызды және қызметтеріңізді көрсететін жеке сайт.</dd></div>
+      <div><dt data-ru="Лендинг">Лендинг</dt><dd data-ru="Одна страница для презентации продукта или услуги и сбора заявок.">Өнімді немесе қызметті таныстырып, өтінім қабылдайтын бір беттік сайт.</dd></div>
+      <div><dt data-ru="Сайт для бизнеса">Бизнес-сайт</dt><dd data-ru="Несколько страниц о компании, её услугах и способах связи.">Компания, қызметтер және байланыс деректері үшін бірнеше бет.</dd></div>
+      <div><dt data-ru="Портфолио">Портфолио</dt><dd data-ru="Персональный сайт с работами, навыками и контактами.">Жұмыстар, дағдылар мен байланыс деректері көрсетілген жеке сайт.</dd></div>
     </dl>
   </section>
-  <section class="section about" id="about" aria-labelledby="about-title">
-    <div class="heading"><h2 id="about-title">Мен туралы</h2></div>
-    <p>Мен Хақназар Сақтағанмын. Жеке мамандарға және шағын бизнеске сайт жасаймын. Жұмысты сайттың мақсаты мен аудиториясын талқылаудан бастаймын. Содан кейін құрылымын, дизайнын және телефонға бейімделген нұсқасын дайындаймын.</p>
+  <section class="shell section split" id="process" aria-labelledby="process-title">
+    <h2 id="process-title" data-ru="Как я работаю">Жұмыс барысы</h2>
+    <ol>
+      <li><h3 data-ru="Обсуждаем задачу">Мақсатты талқылаймыз</h3><p data-ru="Уточняем, кому нужен сайт, что на нём будет и к какому сроку.">Сайт кімге арналғанын, қандай бөлімдер қажет екенін және мерзімін анықтаймыз.</p></li>
+      <li><h3 data-ru="Согласуем дизайн">Дизайнды келісеміз</h3><p data-ru="Показываю структуру и дизайн ключевых страниц.">Алдымен құрылымын және негізгі беттердің дизайнын көрсетемін.</p></li>
+      <li><h3 data-ru="Запускаем сайт">Сайтты іске қосамыз</h3><p data-ru="Проверяю сайт на телефоне и компьютере и помогаю с публикацией.">Сайтты телефон мен компьютерде тексеріп, жариялауға көмектесемін.</p></li>
+    </ol>
   </section>
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Жобаңызды<br>талқылайық<span>.</span></h2>
-    <div><p>Қандай сайт керек екенін және оны қашан іске қосқыңыз келетінін жазыңыз.</p><a class="button" href="mailto:xaknazarsaktagan@gmail.com">Хат жазу <span aria-hidden="true">↗</span></a></div>
+  <section class="shell section split" id="about" aria-labelledby="about-title">
+    <h2 id="about-title" data-ru="Обо мне">Мен туралы</h2>
+    <p data-ru="Я Хакназар Сактаган, веб-разработчик. Собираю сайты от структуры и дизайна до готовой страницы, которую удобно открыть на телефоне и компьютере.">Мен Хақназар Сақтағанмын, веб-әзірлеушімін. Сайттың құрылымы мен дизайнын дайындап, телефон мен компьютерден ашуға ыңғайлы бет жасаймын.</p>
+  </section>
+  <section class="shell contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title" data-ru="Обсудим проект?">Жобаңызды талқылайық</h2>
+    <div><p data-ru="Расскажите, какой сайт вам нужен и когда вы хотите его запустить.">Қандай сайт керек екенін және оны қашан іске қосқыңыз келетінін жазыңыз.</p><a class="button" href="mailto:xaknazarsaktagan@gmail.com" data-ru="Написать ↗">Хат жазу ↗</a></div>
   </section>
 </main>
-<footer class="shell footer"><span>Хақназар Сақтаған</span><a href="https://github.com/xaknazarsaktagan-cmyk">GitHub ↗</a><a href="#top">Жоғарыға ↑</a></footer>
+<footer class="shell footer"><span data-ru="Хакназар Сактаган">Хақназар Сақтаған</span><a href="https://github.com/xaknazarsaktagan-cmyk">GitHub ↗</a><a href="#top" data-ru="Наверх ↑">Жоғарыға ↑</a></footer>
 </body>
 </html>

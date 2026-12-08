@@ -5,19 +5,19 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
 if (context) {
-  const ringCount = 96;
-  const tubeCount = 12;
+  const ringCount = 120;
+  const tubeCount = 20;
   const vertices = [];
   const faces = [];
   for (let ring = 0; ring < ringCount; ring++) {
     const angle = ring * Math.PI * 2 / ringCount;
     for (let side = 0; side < tubeCount; side++) {
       const twist = side * Math.PI * 2 / tubeCount + 2 * angle;
-      const radius = 1.13 + .23 * Math.cos(twist) + .14 * Math.cos(3 * angle);
+      const radius = 1.08 + .33 * Math.cos(twist) + .14 * Math.cos(3 * angle);
       vertices.push([
         radius * Math.cos(angle),
         radius * Math.sin(angle),
-        .3 * Math.sin(twist) + .35 * Math.sin(3 * angle),
+        .37 * Math.sin(twist) + .35 * Math.sin(3 * angle),
       ]);
       const next = (ring + 1) % ringCount;
       const outer = (side + 1) % tubeCount;
@@ -39,9 +39,10 @@ if (context) {
   let tiltY = 0;
 
   function draw() {
-    const cx = width / 2;
-    const cy = height * .48;
-    const scale = Math.min(width, height) * .295;
+    const narrow = width <= 760;
+    const cx = width * (narrow ? .61 : .73);
+    const cy = height * (narrow ? .35 : .49);
+    const scale = Math.min(width, height) * (narrow ? .29 : .32);
     const turn = phase * .63 + tiltX;
     const tilt = .54 + .25 * Math.sin(phase) + tiltY;
     const cyaw = Math.cos(turn);
@@ -55,7 +56,7 @@ if (context) {
     });
 
     context.clearRect(0, 0, width, height);
-    context.fillStyle = '#e7ebfc35';
+    context.fillStyle = '#e4ddd33c';
     for (let y = 34; y < height - 22; y += 19) {
       for (let x = 32; x < width - 22; x += 19) context.fillRect(x, y, 1, 1);
     }
@@ -82,7 +83,8 @@ if (context) {
       context.moveTo(...first);
       rest.forEach(point => context.lineTo(...point));
       context.closePath();
-      context.fillStyle = 'hsl(' + (225 - light * 180) + ' 48% ' + (42 + light * 47) + '%)';
+      const sheen = Math.pow(light, 4);
+      context.fillStyle = 'hsl(28 12% ' + (12 + light * 19 + sheen * 40) + '%)';
       context.strokeStyle = context.fillStyle;
       context.lineWidth = .85;
       context.stroke();
@@ -112,7 +114,9 @@ if (context) {
       previous = 0;
     }
     pause.hidden = reduced.matches;
-    pause.textContent = paused ? 'Анимацияны қосу' : 'Анимацияны тоқтату';
+    const russian = document.documentElement.lang === 'ru';
+    const labels = russian ? ['Приостановить анимацию', 'Включить анимацию'] : ['Анимацияны тоқтату', 'Анимацияны қосу'];
+    pause.textContent = labels[Number(paused)];
   }
 
   new ResizeObserver(() => {
@@ -141,6 +145,7 @@ if (context) {
   pause.addEventListener('click', () => { paused = !paused; sync(); });
   reduced.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
+  document.addEventListener('portfolio:language', sync);
 }
 
 for (const project of document.querySelectorAll('.project-link')) {
