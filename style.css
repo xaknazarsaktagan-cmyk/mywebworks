@@ -95,6 +95,10 @@ h2 { font-size: clamp(2.5rem, 5.5vw, 5.8rem); }
 .project-info { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-top: 12px; }
 .project-info h3 { font-size: clamp(1.15rem, 2vw, 1.65rem); letter-spacing: -.045em; line-height: 1.1; }
 .project-info p { color: var(--muted); font-size: .9rem; }
+.project-review { margin-top: 15px; padding: 10px 0 0 13px; border-left: 2px solid var(--line); color: var(--muted); font-size: .95rem; }
+.project-review p { max-width: 66ch; }
+.review-label { margin-bottom: 4px; color: var(--text); font-size: .85rem; font-weight: 600; }
+
 .service-list { margin-top: 30px; border-bottom: 1px solid var(--line); }
 .service { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: baseline; gap: 20px; padding-block: 24px; border-top: 1px solid var(--line); }
 .service h3 { font-size: clamp(1.35rem, 2.25vw, 2rem); line-height: 1.15; font-weight: 600; }
