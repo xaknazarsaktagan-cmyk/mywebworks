@@ -16,7 +16,6 @@
     <nav aria-label="Басты мәзір" data-ru-label="Главное меню">
       <a href="#work" data-ru="Работы">Жобалар</a>
       <a href="#services" data-ru="Услуги">Қызметтер</a>
-      <a href="#about" data-ru="Обо мне">Мен туралы</a>
     </nav>
     <div class="top-actions">
       <div class="languages" role="group" aria-label="Сайт тілі" data-ru-label="Язык сайта">
@@ -96,23 +95,44 @@
       </article>
     </div>
   </section>
-  <section class="shell section split" id="services" aria-labelledby="service-title">
+  <section class="shell section services" id="services" aria-labelledby="service-title">
     <h2 id="service-title" data-ru="Услуги">Қызметтер</h2>
-    <dl>
-      <div><dt data-ru="Лендинг">Лендинг</dt><dd data-ru="Одна страница для презентации продукта или услуги и сбора заявок.">Өнімді немесе қызметті таныстырып, өтінім қабылдайтын бір беттік сайт.</dd></div>
-      <div><dt data-ru="Сайт для бизнеса">Бизнес-сайт</dt><dd data-ru="Несколько страниц о компании, её услугах и способах связи.">Компания, қызметтер және байланыс деректері үшін бірнеше бет.</dd></div>
-      <div><dt data-ru="Портфолио">Портфолио</dt><dd data-ru="Персональный сайт с работами, навыками и контактами.">Жұмыстар, дағдылар мен байланыс деректері көрсетілген жеке сайт.</dd></div>
-    </dl>
-  </section>
-  <section class="shell section split" id="about" aria-labelledby="about-title">
-    <h2 id="about-title" data-ru="Обо мне">Мен туралы</h2>
-    <p data-ru="Разрабатываю сайты для малого бизнеса, образовательных проектов и частных специалистов.">Шағын бизнеске, білім беру жобаларына және жеке мамандарға веб-сайт әзірлеймін.</p>
+    <div class="service-list">
+      <article class="service">
+        <h3 data-ru="Свадебные приглашения">Тойға шақыру</h3>
+        <p data-ru="Сайт с датой, программой, картой проезда и подтверждением участия.">Тойдың күні, бағдарламасы, мекенжайы мен қонақтардың жауабы бір бетте.</p>
+        <a href="https://prismatic-marzipan-3f5f9e.netlify.app/" data-ru="Посмотреть пример ↗">Үлгіні көру ↗</a>
+      </article>
+      <article class="service">
+        <h3 data-ru="Сайты для бизнеса">Бизнеске арналған сайттар</h3>
+        <p data-ru="Сайт, где клиенты могут узнать об услугах и оставить заявку.">Клиенттер қызметтеріңізбен танысып, өтінім қалдыра алатын сайт.</p>
+        <a href="https://olzhas-electrickz.netlify.app/" data-ru="Посмотреть пример ↗">Үлгіні көру ↗</a>
+      </article>
+      <article class="service">
+        <h3 data-ru="Портфолио">Портфолио</h3>
+        <p data-ru="Личный сайт с подборкой работ, услугами и контактами.">Жұмыстарыңыз, қызметтеріңіз және байланыс деректеріңіз көрсетілген жеке сайт.</p>
+        <a href="#top" data-ru="Посмотреть этот сайт ↑">Осы сайтты көру ↑</a>
+      </article>
+    </div>
   </section>
   <section class="shell contact" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title" data-ru="Контакты">Байланыс</h2>
-    <a class="button contact-email" href="mailto:xaknazarsaktagan@gmail.com">xaknazarsaktagan@gmail.com <span aria-hidden="true">↗</span></a>
+    <h2 id="contact-title" data-ru="Обсудим ваш сайт">Сайтыңызды талқылайық</h2>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:xaknazarsaktagan@gmail.com">
+        <span class="contact-label" data-ru="Почта">Электрондық пошта</span>
+        <span>xaknazarsaktagan@gmail.com</span><span aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-link" href="https://wa.me/77476914517">
+        <span class="contact-label">WhatsApp</span>
+        <span>+7 747 691 45 17</span><span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </section>
 </main>
-<footer class="shell footer"><span data-ru="Хакназар Сактаган">Хақназар Сақтаған</span><a href="https://github.com/xaknazarsaktagan-cmyk">GitHub ↗</a><a href="#top" data-ru="Наверх ↑">Жоғарыға ↑</a></footer>
+<footer class="shell footer">
+  <a href="#work" data-ru="Проекты">Жобалар</a>
+  <a href="#services" data-ru="Услуги">Қызметтер</a>
+  <a href="#contact" data-ru="Контакты">Байланыс</a>
+</footer>
 </body>
 </html>
